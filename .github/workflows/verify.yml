@@ -27,3 +27,20 @@ jobs:
         run: |
           echo 'MISSING_CI_SCOPE_OK boundary=true site=true numerical_executed=false'
           echo 'The release procedure requires separate local verification of all sixteen cases through NumPy, plain Python and base R.' >> "$GITHUB_STEP_SUMMARY"
+
+  windows-unit01-python:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned NumPy (no R)
+        run: python -m pip install -r requirements.txt
+      - name: Verify Windows checkout, paths, and Unicode decoding
+        run: python scripts/verify_companion.py --boundary-only
+      - name: Run both independent Python paths and portable Unit 1 lock
+        run: python scripts/check_unit01.py --numeric
+      - name: Validate the Windows site projection
+        run: python scripts/build_site.py --outdir build/windows-site-check

@@ -1,10 +1,10 @@
 # Missing-Data Reasoning with Statistics numerical companion
 
-Nicholas Elliott Karlson · NEKpress Research Book 8 · companion v0.1.0
+Nicholas Elliott Karlson · NEKpress Research · Missing-Data title · companion v0.1.1
 
 Browse: https://nicholaskarlson.github.io/missing-data/
 Repository: https://github.com/nicholaskarlson/missing-data
-Versioned download: https://github.com/nicholaskarlson/missing-data/releases/tag/v0.1.0
+Versioned download: https://github.com/nicholaskarlson/missing-data/releases/tag/v0.1.1
 
 This companion lets you inspect the fictional data and independently reproduce
 the worked calculations in the book. It contains twelve unit guides, two worked
@@ -21,8 +21,8 @@ Data and code explains raw versus keyed items, blanks and observation rules.
 Reproduce results walks through setup, one result, the complete collection and
 failure diagnosis. Versions identifies the matching download and corrections.
 
-This release accompanies the Book 8 reader review. Final KDP production is still
-separate. Use v0.1.0 when reproducing this release, rather than a moving main ZIP.
+This release accompanies the Missing-Data reader review. Final KDP production is still
+separate. Use v0.1.1 when reproducing this release, rather than a moving main ZIP.
 The first printed edition will identify its final matching companion version.
 
 ## Set up Python and R
@@ -53,8 +53,10 @@ python scripts/verify_companion.py --case unit01 --base-r --outdir build/unit01-
 
 Success ends with `MISSING_NUMERICAL_OK cases=1 routes=3 implemented_units=12`.
 Open build/unit01-first/report.json and unit01_stdlib.csv in that directory.
-In unit01_stdlib_people.csv find S1000118: raw answers 3,4,1,2,4 become keyed
-3,4,1,4,4, sum 16 and mean 3.2. Compare with the NumPy and base-R person tables.
+Find S1000118 in open-materials/missing-data-reasoning-with-statistics/data/anchor_baseline.csv.
+Its raw answers 3,4,1,2,4 become keyed 3,4,1,4,4. Check the keyed sum 16 and
+mean 3.2 in unit01_stdlib_people.csv; that table does not list each raw item.
+Compare the NumPy and base-R person tables.
 Original blanks remain blank in observed-score fields. The unit guide explains
 what the larger-roster support bounds mean.
 
@@ -88,10 +90,10 @@ or supplies a universal method ranking.
 
 ## Versions, checksums and errors
 
-Download missing-data-v0.1.0.zip and its adjacent SHA256SUMS from the release.
-Run `sha256sum -c missing-data-v0.1.0.SHA256SUMS` on Linux, or
-`shasum -a 256 -c missing-data-v0.1.0.SHA256SUMS` on macOS. PowerShell users can
-compare `Get-FileHash .\missing-data-v0.1.0.zip -Algorithm SHA256` with that file.
+Download missing-data-v0.1.1.zip and its adjacent SHA256SUMS from the release.
+Run `sha256sum -c missing-data-v0.1.1.SHA256SUMS` on Linux, or
+`shasum -a 256 -c missing-data-v0.1.1.SHA256SUMS` on macOS. PowerShell users can
+compare `Get-FileHash .\missing-data-v0.1.1.zip -Algorithm SHA256` with that file.
 The extracted package has its own SHA256SUMS and positive export manifest; the
 verifier checks them. Do not refresh hashes to make changed files pass.
 
@@ -112,10 +114,11 @@ World/registry provenance. Branding and cover rights remain separate.
 
 ## Maintainer checks and website
 
-Normal GitHub CI has one companion-status job. Every push to main and pull
-request checks the ordinary export boundary, checksums and built site using
-Python's standard library. It installs neither NumPy nor R. Its green check
-establishes integrity and site validity; it does not claim numerical execution.
+Normal GitHub CI checks the ordinary export boundary, checksums and site on
+Ubuntu, and the Unit 1 Python routes and site on Windows. It installs pinned
+NumPy for Windows and does not install R. A green check establishes integrity,
+site validity and the narrow Windows Unit 1 result; it does not claim the
+complete three-route collection was executed.
 
 Before releasing scientific or unknown changes, maintainers must run the complete
 collection locally with NumPy 1.26.4 and base R, as shown above. Keep the success
