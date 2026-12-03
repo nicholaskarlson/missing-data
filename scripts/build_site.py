@@ -13,7 +13,7 @@ def links(root):
     if k=='id' and v:self.ids.add(v)
  scans={}
  for p in root.rglob('*.html'):
-  s=Scan();s.feed(p.read_text());scans[p.resolve()]=s
+  s=Scan();s.feed(p.read_text(encoding='utf-8'));scans[p.resolve()]=s
  for page,s in scans.items():
   for ref in s.refs:
    u=urlsplit(ref)

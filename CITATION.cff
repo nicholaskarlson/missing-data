@@ -5,7 +5,7 @@ title: "Missing-Data Reasoning with Statistics Numerical Companion"
 authors:
   - family-names: Karlson
     given-names: Nicholas Elliott
-version: 0.1.0
+version: 0.1.1
 repository-code: "https://github.com/nicholaskarlson/missing-data"
-url: "https://github.com/nicholaskarlson/missing-data/releases/tag/v0.1.0"
-abstract: "Independent NumPy, plain Python and base-R calculations for Book 8. All study records are fictional. The companion is paired with the reader review; final KDP production remains separate."
+url: "https://github.com/nicholaskarlson/missing-data/releases/tag/v0.1.1"
+abstract: "Independent NumPy, plain Python and base-R calculations for Missing-Data Reasoning with Statistics. All study records are fictional. The companion is paired with the reader review; final KDP production remains separate."

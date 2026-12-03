@@ -2,7 +2,7 @@
   "diagnostic_targets": [
     "B8-D06"
   ],
-  "edition": "Book 8 reader review; final KDP edition pending",
+  "edition": "Missing-Data reader review; final KDP edition pending",
   "extensions": [
     {
       "case": "extension_a",
@@ -53,7 +53,7 @@
     }
   ],
   "numerical_case_count": 16,
-  "release": "v0.1.0",
+  "release": "v0.1.1",
   "repository": "https://github.com/nicholaskarlson/missing-data",
   "reveal": "not included; a separate first-edition decision remains",
   "site": "https://nicholaskarlson.github.io/missing-data/",
